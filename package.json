@@ -7,15 +7,21 @@
     "node": "^22.22.2 || >=24.15.0"
   },
   "scripts": {
+    "predev": "node scripts/check-node.mjs",
     "dev": "vite --config frontend/vite.config.ts --host 127.0.0.1 --port 5173",
-    "typecheck": "tsc --project frontend/tsconfig.json --noEmit",
+    "dev:landing": "node scripts/serve-landing.mjs",
+    "prebuild": "node scripts/check-node.mjs",
     "build": "npm run typecheck && vite build --config frontend/vite.config.ts && node scripts/prepare-site.mjs",
     "preview": "vite preview --config frontend/vite.config.ts --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --project frontend/tsconfig.json --noEmit",
+    "pretest": "node scripts/check-node.mjs",
     "test": "vitest run --config frontend/vite.config.ts",
+    "pretest:watch": "node scripts/check-node.mjs",
     "test:watch": "vitest --config frontend/vite.config.ts",
+    "pretest:e2e": "node scripts/check-node.mjs",
     "test:e2e": "playwright test --config frontend/playwright.config.ts",
-    "format": "prettier --write \"frontend/**/*.{ts,tsx,css,html,json}\" \"scripts/*.mjs\" package.json .github/workflows/pages.yml README.md",
-    "format:check": "prettier --check \"frontend/**/*.{ts,tsx,css,html,json}\" \"scripts/*.mjs\" package.json .github/workflows/pages.yml README.md"
+    "format": "prettier --write \"frontend/**/*.{ts,tsx,css,html,json}\" \"landing/**/*.{html,css,js}\" \"scripts/*.mjs\" package.json .github/workflows/pages.yml README.md .prettierrc.json",
+    "format:check": "prettier --check \"frontend/**/*.{ts,tsx,css,html,json}\" \"landing/**/*.{html,css,js}\" \"scripts/*.mjs\" package.json .github/workflows/pages.yml README.md .prettierrc.json"
   },
   "dependencies": {
     "@reduxjs/toolkit": "2.15.0",

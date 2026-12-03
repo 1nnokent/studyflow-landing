@@ -1,13 +1,22 @@
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { selectSubjects, selectTasks, useAppDispatch, useAppSelector } from '../app/store';
-import { deleteSubject, errorMessage } from '../state/actions';
-import { notify } from '../state/uiSlice';
-import { getProgress, taskCount } from '../domain/tasks';
-import type { Subject } from '../domain/types';
-import { Button, ConfirmDialog, EmptyState, PageHeader, Progress } from '../components/ui';
-import { SubjectDialog } from '../components/SubjectDialog';
-import { Icon } from '../components/Icon';
+
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { notify } from '@/features/notifications/notificationsSlice';
+import { SubjectDialog } from '@/features/subjects/components/SubjectDialog';
+import { selectSubjects } from '@/features/subjects/subjectSelectors';
+import { deleteSubject } from '@/features/subjects/subjectsSlice';
+import type { Subject } from '@/features/subjects/types';
+import { getProgress, taskCount } from '@/features/tasks/taskFilters';
+import { selectTasks } from '@/features/tasks/taskSelectors';
+import { getErrorMessage } from '@/shared/lib/getErrorMessage';
+import { Button } from '@/shared/ui/Button';
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { Icon } from '@/shared/ui/Icon';
+import { PageHeader } from '@/shared/ui/PageHeader';
+import { Progress } from '@/shared/ui/Progress';
 
 export function SubjectsPage() {
   const subjects = useAppSelector(selectSubjects);
@@ -17,16 +26,20 @@ export function SubjectsPage() {
   const [editing, setEditing] = useState<Subject | 'new' | null>(null);
   const [removing, setRemoving] = useState<Subject | null>(null);
   const [error, setError] = useState('');
-  async function remove() {
-    if (!removing) return;
+
+  async function handleDelete() {
+    if (!removing) {
+      return;
+    }
     try {
       await dispatch(deleteSubject(removing.id)).unwrap();
       dispatch(notify('Предмет удалён'));
       setRemoving(null);
     } catch (cause) {
-      setError(errorMessage(cause));
+      setError(getErrorMessage(cause));
     }
   }
+
   return (
     <>
       <PageHeader
@@ -48,7 +61,7 @@ export function SubjectsPage() {
               <article
                 className="panel subject-card"
                 key={subject.id}
-                style={{ '--subject-color': subject.color } as React.CSSProperties}
+                style={{ '--subject-color': subject.color } as CSSProperties}
               >
                 <div className="subject-card-top">
                   <span className="large-subject-icon">
@@ -128,7 +141,7 @@ export function SubjectsPage() {
           busy={busy}
           error={error}
           onConfirm={() => {
-            void remove();
+            void handleDelete();
           }}
           onClose={() => setRemoving(null)}
         />

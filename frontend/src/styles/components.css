@@ -1,0 +1,83 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 29px;
+}
+.page-header h1 {
+  font-size: clamp(28px, 3vw, 41px);
+  line-height: 1.25;
+  letter-spacing: -1.65px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.page-header h1:focus {
+  outline: none;
+}
+.page-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+  max-width: 620px;
+}
+.page-actions {
+  flex-shrink: 0;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 24px 25px 16px;
+}
+.panel-heading h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.45px;
+}
+.panel-heading .eyebrow {
+  font-size: 8px;
+  margin-bottom: 7px;
+}
+.demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 17px;
+  margin-bottom: 23px;
+  background: #eef2e4;
+  color: #5b7050;
+  border: 1px solid #e2e8d6;
+  border-radius: 8px;
+}
+.demo-banner > .icon {
+  width: 17px;
+  height: 17px;
+  color: #8b9e6a;
+}
+.demo-banner p {
+  font-size: 10px;
+}
+.demo-banner p strong {
+  color: #3d5937;
+  font-weight: 700;
+}
+.demo-banner a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+}
+.demo-banner a .icon {
+  width: 14px;
+  height: 14px;
+}

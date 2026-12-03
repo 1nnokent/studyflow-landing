@@ -1,4 +1,6 @@
-import { ButtonLink, EmptyState } from '../components/ui';
+import { ButtonLink } from '@/shared/ui/ButtonLink';
+import { EmptyState } from '@/shared/ui/EmptyState';
+
 export function NotFoundPage() {
   return (
     <EmptyState

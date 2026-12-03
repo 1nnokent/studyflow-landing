@@ -1,0 +1,82 @@
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.subject-card {
+  padding: 24px;
+  border-top: 3px solid var(--subject-color);
+}
+.subject-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.large-subject-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #f6f7f1;
+  color: var(--subject-color);
+}
+.large-subject-icon .icon {
+  width: 23px;
+  height: 23px;
+}
+.subject-card-actions {
+  display: flex;
+  gap: 2px;
+}
+.subject-card h2 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  margin-top: 21px;
+  overflow-wrap: anywhere;
+}
+.subject-card > p {
+  font-size: 11px;
+  color: #7d8a6e;
+  margin-top: 6px;
+}
+.subject-card .progress-block {
+  margin-top: 28px;
+}
+.subject-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  font-size: 11px;
+  color: #667e50;
+}
+.subject-card-link .icon {
+  width: 16px;
+  height: 16px;
+}
+.new-subject-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px dashed #ccd6bd;
+  border-radius: 12px;
+  background: transparent;
+  color: #859873;
+  min-height: 260px;
+  font-size: 12px;
+}
+.new-subject-card:hover {
+  background: #f0f4e7;
+  border-color: #97ab7d;
+}
+.new-subject-card > .icon {
+  width: 31px;
+  height: 31px;
+  stroke-width: 1.2;
+}

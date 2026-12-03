@@ -1,0 +1,894 @@
+@media (min-width: 1700px) {
+  .main-content {
+    padding-top: 48px;
+    padding-inline: 58px;
+  }
+  .task-row {
+    min-height: 103px;
+  }
+  .task-title {
+    font-size: 14px;
+  }
+  .compact-list .task-title {
+    font-size: 13px;
+  }
+  .stat-card {
+    padding: 28px;
+  }
+}
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 213px;
+    padding-inline: 16px;
+  }
+  .sidebar .brand {
+    font-size: 25px;
+  }
+  .app-body {
+    margin-left: 213px;
+  }
+  .main-content {
+    padding-inline: 29px;
+  }
+  .topbar {
+    padding-inline: 29px;
+  }
+  .app-footer {
+    margin-inline: 29px;
+  }
+  .dashboard-columns {
+    grid-template-columns: minmax(0, 1.55fr) minmax(245px, 1fr);
+    gap: 19px;
+  }
+  .stat-card {
+    padding: 19px 18px;
+  }
+  .stat-icon {
+    right: 13px;
+    width: 28px;
+    height: 28px;
+  }
+  .stat-label {
+    font-size: 10px;
+  }
+  .task-row {
+    grid-template-columns: 22px minmax(0, 1fr) 130px 28px;
+    gap: 10px;
+  }
+  .task-row > .status-badge {
+    display: none;
+  }
+  .task-row .priority-label {
+    font-size: 10px;
+  }
+  .task-meta {
+    gap: 9px;
+  }
+  .task-list {
+    padding-inline: 19px;
+  }
+  .compact-list .task-row {
+    grid-template-columns: 21px minmax(0, 1fr);
+  }
+  .compact-list .task-row-main {
+    grid-column: 2;
+  }
+  .compact-list .task-deadline {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -3px;
+  }
+  .compact-list .task-check {
+    grid-row: span 2;
+  }
+  .compact-list .task-row {
+    gap: 4px 10px;
+    min-height: 105px;
+  }
+  .form-layout {
+    gap: 23px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
+  }
+  .task-form {
+    padding: 24px;
+  }
+  .subjects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-tip {
+    padding: 24px 21px;
+  }
+  .form-tip h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 1000px) {
+  .dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px;
+  }
+  .progress-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  .progress-panel > .progress-block {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .compact-list .task-row {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    min-height: 91px;
+    gap: 11px;
+  }
+  .compact-list .task-check {
+    grid-row: auto;
+  }
+  .compact-list .task-deadline {
+    grid-column: auto;
+    margin: 0;
+    justify-self: end;
+  }
+  .form-layout,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .form-tip {
+    display: none;
+  }
+  .detail-info dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;
+  }
+  .detail-info dl > div:first-child {
+    padding-top: 16px;
+  }
+  .detail-info dl > div {
+    min-width: 0;
+  }
+  .reset-data {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 19px;
+  }
+  .demo-banner {
+    flex-wrap: wrap;
+  }
+  .demo-banner p {
+    flex: 1;
+    min-width: 180px;
+  }
+  .demo-banner a {
+    margin-left: 27px;
+  }
+  .page-header h1 {
+    font-size: 33px;
+  }
+  .stats-grid {
+    gap: 12px;
+  }
+  .stat-icon {
+    display: none;
+  }
+  .stat-label {
+    padding-right: 0;
+  }
+  .stat-card > strong {
+    font-size: 33px;
+  }
+  .stat-card > strong > span {
+    font-size: 9px;
+    margin-left: 6px;
+  }
+  .stat-hint {
+    font-size: 8px;
+    line-height: 1.7;
+  }
+  .select-filters {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .select-filters > label {
+    min-width: 110px;
+  }
+  .sort-label select {
+    max-width: 152px;
+    font-size: 9px;
+  }
+  .about-intro {
+    padding: 25px;
+    gap: 19px;
+  }
+  .about-intro h2 {
+    font-size: 21px;
+  }
+  .about-symbol {
+    width: 45px;
+    height: 45px;
+  }
+  .about-symbol > .icon {
+    width: 27px;
+    height: 27px;
+  }
+  .data-card {
+    padding: 23px;
+  }
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 85px;
+  }
+  .sidebar {
+    display: none;
+  }
+  .app-body {
+    margin-left: 0;
+    padding-top: 69px;
+  }
+  .mobile-header {
+    position: fixed;
+    z-index: 30;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 69px;
+    background: #f7f8f3f5;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 17px 22px;
+  }
+  .mobile-header .brand {
+    font-size: 24px;
+  }
+  .mobile-header .brand > svg {
+    width: 26px;
+    height: 26px;
+  }
+  .mobile-header > .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+  .mobile-header > .icon-button .icon {
+    width: 23px;
+    height: 23px;
+  }
+  .mobile-navigation[open] {
+    display: block;
+    margin: 0;
+    padding: 0;
+    inset: 0 auto 0 0;
+    width: min(320px, 88vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    background: #f0f3e9;
+    color: var(--ink);
+  }
+  .mobile-navigation::backdrop {
+    background: #20302977;
+  }
+  .mobile-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 40px 23px 24px;
+  }
+  .mobile-sidebar .sidebar-caption {
+    margin-top: 50px;
+  }
+  .mobile-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mobile-sidebar .sidebar-link {
+    font-size: 13px;
+    min-height: 49px;
+  }
+  .mobile-sidebar .sidebar-bottom {
+    margin-top: auto;
+  }
+  .mobile-menu-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .topbar {
+    min-height: 51px;
+    padding-inline: 22px;
+    font-size: 8px;
+  }
+  .local-badge {
+    font-size: 8px;
+    gap: 5px;
+  }
+  .main-content {
+    padding: 26px 22px 43px;
+  }
+  .app-footer {
+    margin-inline: 22px;
+  }
+  .page-header {
+    gap: 17px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+  }
+  .page-header h1 {
+    font-size: 34px;
+    letter-spacing: -1.3px;
+    margin-top: 9px;
+  }
+  .page-description {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .page-actions {
+    padding-top: 27px;
+  }
+  .page-actions .button {
+    padding-inline: 13px;
+    font-size: 11px;
+    min-height: 42px;
+  }
+  .page-actions .button .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .demo-banner {
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    gap: 8px 10px;
+  }
+  .demo-banner p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+  .demo-banner a {
+    font-size: 10px;
+    margin-left: 27px;
+  }
+  .stats-grid {
+    margin-bottom: 22px;
+    gap: 11px;
+  }
+  .stat-card {
+    padding: 17px 14px;
+  }
+  .stat-card > strong {
+    font-size: 34px;
+    margin-top: 11px;
+  }
+  .stat-card > strong > span {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+    font-size: 9px;
+  }
+  .stat-hint {
+    display: none;
+  }
+  .stat-label {
+    font-size: 10px;
+  }
+  .dashboard-aside {
+    gap: 17px;
+  }
+  .panel-heading {
+    padding: 22px 20px 17px;
+  }
+  .panel-heading h2 {
+    font-size: 18px;
+  }
+  .panel-heading > .text-link {
+    font-size: 10px;
+  }
+  .compact-list .task-title {
+    font-size: 12px;
+  }
+  .task-list {
+    padding-inline: 18px;
+  }
+  .compact-list .task-row {
+    min-height: 91px;
+  }
+  .subject-label {
+    font-size: 10px;
+  }
+  .progress-panel {
+    padding: 24px 21px;
+  }
+  .progress-panel h2 {
+    font-size: 19px;
+  }
+  .progress-decoration {
+    width: 25px;
+    height: 25px;
+    right: 15px;
+  }
+  .progress-number {
+    font-size: 61px;
+    margin-top: 20px;
+  }
+  .subject-summary .panel-heading {
+    padding-inline: 18px;
+  }
+  .subject-summary-row {
+    margin-inline: 17px;
+    gap: 10px;
+  }
+  .subject-summary-row strong {
+    font-size: 10px;
+  }
+  .task-toolbar {
+    padding: 19px 18px;
+    gap: 12px;
+  }
+  .sort-label select {
+    font-size: 10px;
+  }
+  .task-filter-row {
+    padding-inline: 18px;
+  }
+  .filter-tabs {
+    gap: 22px;
+  }
+  .filter-tabs button {
+    font-size: 10px;
+  }
+  .select-filters {
+    padding: 17px 18px 21px;
+  }
+  .select-filters > label {
+    font-size: 9px;
+  }
+  .task-row {
+    min-height: 96px;
+  }
+  .task-title {
+    font-size: 12px;
+  }
+  .task-deadline {
+    font-size: 9px;
+  }
+  .form-layout {
+    gap: 0;
+  }
+  .task-form {
+    padding: 23px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 14px;
+  }
+  .field > label,
+  .subject-field-heading > span {
+    font-size: 12px;
+  }
+  .field-hint,
+  .field-error {
+    font-size: 10px;
+  }
+  .form-row {
+    gap: 15px;
+  }
+  .detail-main {
+    padding: 24px;
+  }
+  .task-description {
+    font-size: 14px;
+  }
+  .detail-info {
+    padding: 24px;
+  }
+  .subjects-grid {
+    gap: 18px;
+  }
+  .subject-card {
+    padding: 22px;
+  }
+  .subject-card h2 {
+    font-size: 21px;
+  }
+  .subject-card-actions .icon-button {
+    width: 30px;
+    height: 30px;
+  }
+  .new-subject-card {
+    min-height: 250px;
+  }
+  .about-intro p {
+    font-size: 13px;
+  }
+  .about-chips > span {
+    font-size: 9px;
+  }
+  .data-explanation {
+    font-size: 13px;
+  }
+  .data-card p {
+    font-size: 12px;
+  }
+  .reset-data p {
+    font-size: 12px;
+  }
+  .about-version {
+    font-size: 10px;
+  }
+  .about-version > p {
+    width: 100%;
+    order: 3;
+  }
+  .dialog-header h2 {
+    font-size: 23px;
+  }
+  .dialog-description {
+    font-size: 13px;
+  }
+  .toast {
+    bottom: 18px;
+    right: 16px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .page-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .page-actions {
+    padding-top: 0;
+    width: 100%;
+  }
+  .page-actions > .button {
+    font-size: 12px;
+    padding-inline: 16px;
+  }
+  .page-header h1 {
+    font-size: 33px;
+  }
+  .topbar {
+    letter-spacing: 0.8px;
+  }
+  .stats-grid {
+    gap: 8px;
+  }
+  .stat-card {
+    padding: 16px 11px;
+  }
+  .stat-label {
+    font-size: 9px;
+  }
+  .stat-card > strong {
+    font-size: 33px;
+  }
+  .dashboard-aside {
+    grid-template-columns: 1fr;
+  }
+  .progress-panel {
+    padding: 25px 23px;
+  }
+  .progress-panel h2 {
+    font-size: 23px;
+  }
+  .progress-number {
+    font-size: 66px;
+    margin-top: 18px;
+  }
+  .progress-panel > .progress-block {
+    padding-top: 0;
+  }
+  .progress-panel .small {
+    font-size: 10px;
+  }
+  .subject-summary-row strong {
+    font-size: 12px;
+  }
+  .subject-summary-row > span > span {
+    font-size: 10px;
+  }
+  .subject-summary .panel-heading h2 {
+    font-size: 16px;
+  }
+  .subject-summary-row {
+    margin-inline: 20px;
+    padding-block: 16px;
+  }
+  .task-row {
+    grid-template-columns: 22px minmax(0, 1fr) 26px;
+    gap: 6px 11px;
+    min-height: 112px;
+    padding-block: 18px;
+  }
+  .task-row-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .task-check {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-top: 3px;
+  }
+  .task-row .task-deadline {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+  .task-edit {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .task-meta {
+    gap: 7px 12px;
+    margin-top: 7px;
+  }
+  .task-row .priority-label {
+    font-size: 9px;
+  }
+  .compact-list .task-row {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 5px 11px;
+    min-height: 107px;
+  }
+  .compact-list .task-check {
+    grid-row: 1 / span 2;
+  }
+  .compact-list .task-deadline {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    font-size: 10px;
+  }
+  .compact-list .task-title {
+    font-size: 13px;
+  }
+  .compact-list .task-row .task-meta {
+    margin-top: 5px;
+  }
+  .task-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 18px;
+  }
+  .search-field {
+    max-width: none;
+  }
+  .search-field input {
+    font-size: 13px;
+  }
+  .sort-label {
+    align-self: flex-end;
+  }
+  .sort-label select {
+    max-width: none;
+  }
+  .filter-tabs {
+    gap: 17px;
+  }
+  .filter-tabs button {
+    font-size: 10px;
+  }
+  .result-count {
+    font-size: 9px;
+  }
+  .select-filters {
+    gap: 12px;
+  }
+  .select-filters > label {
+    max-width: none;
+    flex-basis: 40%;
+    min-width: 0;
+    font-size: 10px;
+  }
+  .select-filters select {
+    font-size: 11px;
+  }
+  .reset-filters {
+    margin-left: auto;
+    align-self: end;
+  }
+  .task-form {
+    padding: 22px 19px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .form-actions {
+    gap: 9px;
+    justify-content: space-between;
+  }
+  .form-actions > .button {
+    font-size: 11px;
+    padding-inline: 12px;
+  }
+  .subject-field-heading {
+    gap: 10px;
+  }
+  .subject-field-heading .text-button {
+    font-size: 10px;
+  }
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+  .subject-card {
+    padding: 25px;
+  }
+  .subject-card h2 {
+    font-size: 24px;
+  }
+  .subject-card > p {
+    font-size: 12px;
+  }
+  .subject-card .progress-block > div,
+  .subject-card .progress-block strong {
+    font-size: 11px;
+  }
+  .subject-card-link {
+    font-size: 12px;
+  }
+  .new-subject-card {
+    min-height: 130px;
+    flex-direction: row;
+  }
+  .detail-info dl {
+    grid-template-columns: 1fr;
+  }
+  .detail-info dl > div:first-child {
+    padding-top: 0;
+  }
+  .detail-info dd {
+    font-size: 13px;
+  }
+  .detail-info dt {
+    font-size: 10px;
+  }
+  .detail-top {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .detail-complete > .button {
+    width: 100%;
+  }
+  .detail-complete > span {
+    font-size: 11px;
+    align-items: flex-start;
+  }
+  .detail-complete > span .icon {
+    margin-top: 2px;
+  }
+  .delete-task-button {
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .about-intro {
+    flex-direction: column;
+    padding: 25px;
+    gap: 18px;
+  }
+  .about-intro h2 {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  .data-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .data-card p {
+    min-height: 0;
+  }
+  .reset-data {
+    padding: 24px;
+  }
+  .reset-data > .button {
+    width: 100%;
+  }
+  .restore-demo {
+    font-size: 11px;
+  }
+  .dialog-content {
+    padding: 23px;
+  }
+  .dialog-actions {
+    flex-wrap: wrap;
+  }
+  .dialog-actions > .button {
+    padding-inline: 12px;
+    font-size: 11px;
+  }
+  .color-options {
+    gap: 11px;
+  }
+  .color-options label > span,
+  .color-options input {
+    width: 32px;
+    height: 32px;
+  }
+  .color-field legend {
+    font-size: 12px;
+  }
+  .pagination {
+    padding-inline: 13px;
+  }
+  .pagination .button {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  .empty-state {
+    padding-inline: 22px;
+  }
+  .empty-state h2 {
+    font-size: 22px;
+  }
+  .empty-state p {
+    font-size: 13px;
+  }
+  .skeleton-stats {
+    gap: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .main-content {
+    padding-inline: 16px;
+  }
+  .mobile-header {
+    padding-inline: 16px;
+  }
+  .topbar {
+    padding-inline: 16px;
+    font-size: 7px;
+  }
+  .local-badge {
+    font-size: 7px;
+  }
+  .page-header h1 {
+    font-size: 30px;
+  }
+  .stat-label {
+    font-size: 8px;
+  }
+  .filter-tabs {
+    gap: 13px;
+  }
+  .result-count {
+    font-size: 8px;
+  }
+  .panel-heading {
+    padding-inline: 18px;
+  }
+  .panel-heading h2 {
+    font-size: 16px;
+  }
+  .panel-heading > .text-link {
+    font-size: 9px;
+  }
+  .dialog-actions {
+    gap: 8px;
+  }
+  .color-options {
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

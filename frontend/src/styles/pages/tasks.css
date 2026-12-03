@@ -1,0 +1,350 @@
+.task-list {
+  padding: 0 24px;
+  margin: 0;
+  list-style: none;
+}
+.task-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 110px 142px 30px;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding-block: 19px;
+  border-top: 1px solid #edf0e7;
+  transition: opacity 0.15s;
+}
+.task-pending {
+  opacity: 0.55;
+}
+.task-check {
+  display: block;
+  width: 21px;
+  height: 21px;
+  position: relative;
+  cursor: pointer;
+}
+.task-check input {
+  position: absolute;
+  inset: 0;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  opacity: 0;
+}
+.task-check > span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #cbd4bf;
+  border-radius: 6px;
+  background: white;
+  pointer-events: none;
+}
+.task-check .icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  stroke-width: 2.2;
+}
+.task-check input:checked + span {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+.task-check input:checked + span .icon {
+  opacity: 1;
+}
+.task-check input:focus-visible + span {
+  outline: 3px solid #a9743c;
+  outline-offset: 4px;
+}
+.task-check input:disabled + span {
+  cursor: wait;
+}
+.task-row-main {
+  min-width: 0;
+}
+.task-title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.task-title:hover {
+  color: #608048;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.task-done .task-title {
+  text-decoration: line-through;
+  color: #7f8a74;
+}
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.subject-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #69775f;
+}
+.subject-label > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.priority-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #7b856f;
+}
+.priority-label > span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #9da98c;
+}
+.priority-high {
+  color: #a76740;
+}
+.priority-high > span {
+  background: #bb8c64;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 5px;
+  width: fit-content;
+  padding: 5px 8px;
+  font-size: 9px;
+  white-space: nowrap;
+  background: #f2f4ed;
+  color: #738061;
+}
+.status-badge > span {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.status-in_progress {
+  background: #f8f0df;
+  color: #8c6d34;
+}
+.status-done {
+  background: #eaf1e2;
+  color: #587245;
+}
+.task-deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #7b876f;
+  white-space: nowrap;
+  justify-self: end;
+}
+.task-deadline .icon {
+  height: 13px;
+  width: 13px;
+}
+.compact-list .task-row {
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  min-height: 94px;
+  gap: 11px;
+}
+.compact-list .task-row > .status-badge,
+.compact-list .task-edit {
+  display: none;
+}
+.compact-list .task-title {
+  font-size: 13px;
+}
+.compact-list .task-meta {
+  gap: 7px;
+}
+.compact-list .priority-label {
+  display: none;
+}
+.compact-list .task-deadline {
+  font-size: 10px;
+}
+.compact-list .task-deadline .icon {
+  display: none;
+}
+.task-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 25px 21px;
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+}
+.search-field > .icon {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: #8b967e;
+  pointer-events: none;
+}
+.search-field input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border: 1px solid #e1e6d9;
+  border-radius: 7px;
+  background: #fafbf7;
+  color: var(--ink);
+  font-size: 12px;
+  min-height: 43px;
+}
+.sort-label select {
+  background: transparent;
+  border: 0;
+  color: #697b58;
+  font-size: 10px;
+  padding: 9px 3px;
+  max-width: 190px;
+}
+.task-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  border-bottom: 1px solid var(--line);
+  gap: 15px;
+}
+.filter-tabs {
+  display: flex;
+  gap: 27px;
+}
+.filter-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #76826a;
+  padding: 0 1px 13px;
+  font-size: 11px;
+  min-height: 39px;
+}
+.filter-tabs button[aria-pressed='true'] {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  font-weight: 750;
+}
+.result-count {
+  font-size: 10px;
+  color: #869078;
+  white-space: nowrap;
+}
+.select-filters {
+  display: flex;
+  align-items: end;
+  gap: 13px;
+  padding: 20px 25px 21px;
+}
+.select-filters > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #7a866e;
+  font-size: 9px;
+  flex: 1;
+  max-width: 220px;
+  min-width: 0;
+}
+.select-filters select {
+  color: #526746;
+  font-size: 11px;
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #e0e6d6;
+  border-radius: 6px;
+  background: white;
+  padding: 7px 10px;
+}
+.reset-filters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  color: #8b705b;
+  padding: 10px 0 10px 9px;
+  white-space: nowrap;
+}
+.reset-filters .icon {
+  width: 13px;
+  height: 13px;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 21px;
+  border-top: 1px solid var(--line);
+}
+.pagination > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 53px 25px;
+  text-align: center;
+}
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  background: #edf2e3;
+  color: #8b9f70;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+.empty-icon .icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.4;
+}
+.empty-state h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.empty-state p {
+  max-width: 370px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 11px;
+}
+.empty-state > .button {
+  margin-top: 24px;
+}
+.compact-list + .empty-state,
+.upcoming-panel > .empty-state {
+  min-height: 330px;
+}

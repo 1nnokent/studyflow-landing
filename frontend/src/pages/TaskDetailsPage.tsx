@@ -1,13 +1,22 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { selectSubjects, useAppDispatch, useAppSelector } from '../app/store';
-import { deleteTask, errorMessage, updateTask } from '../state/actions';
-import { notify } from '../state/uiSlice';
-import { formatDate, isOverdue } from '../domain/dates';
-import { PRIORITY_LABELS, STATUSES, STATUS_LABELS, type TaskStatus } from '../domain/types';
-import { Button, ButtonLink, ConfirmDialog, PageHeader } from '../components/ui';
-import { Icon } from '../components/Icon';
-import { StatusBadge } from '../components/TaskRow';
+
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { notify } from '@/features/notifications/notificationsSlice';
+import { selectSubjects } from '@/features/subjects/subjectSelectors';
+import { StatusBadge } from '@/features/tasks/components/StatusBadge';
+import { PRIORITY_LABELS, STATUSES, STATUS_LABELS } from '@/features/tasks/constants';
+import { isOverdue } from '@/features/tasks/taskDeadlines';
+import { deleteTask, updateTask } from '@/features/tasks/tasksSlice';
+import type { TaskStatus } from '@/features/tasks/types';
+import { formatDate } from '@/shared/lib/dates';
+import { getErrorMessage } from '@/shared/lib/getErrorMessage';
+import { Button } from '@/shared/ui/Button';
+import { ButtonLink } from '@/shared/ui/ButtonLink';
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
+import { Icon } from '@/shared/ui/Icon';
+import { PageHeader } from '@/shared/ui/PageHeader';
+
 import { NotFoundPage } from './NotFoundPage';
 
 export function TaskDetailsPage() {
@@ -19,29 +28,38 @@ export function TaskDetailsPage() {
   const busy = useAppSelector((state) => state.tasks.pendingIds.includes(id ?? ''));
   const [confirm, setConfirm] = useState(false);
   const [requestError, setRequestError] = useState('');
-  if (!task) return <NotFoundPage />;
+  if (!task) {
+    return <NotFoundPage />;
+  }
   const subject = subjects.find((entry) => entry.id === task.subjectId);
+
   async function setStatus(status: TaskStatus) {
-    if (!task) return;
+    if (!task) {
+      return;
+    }
     setRequestError('');
     try {
       await dispatch(updateTask({ id: task.id, changes: { status } })).unwrap();
       dispatch(notify(status === 'done' ? 'Ещё одно дело позади!' : 'Статус задачи обновлён'));
     } catch (error) {
-      setRequestError(errorMessage(error));
+      setRequestError(getErrorMessage(error));
     }
   }
-  async function remove() {
-    if (!task) return;
+
+  async function handleDelete() {
+    if (!task) {
+      return;
+    }
     setRequestError('');
     try {
       await dispatch(deleteTask(task.id)).unwrap();
       dispatch(notify('Задача удалена'));
       navigate('/tasks', { replace: true });
     } catch (error) {
-      setRequestError(errorMessage(error));
+      setRequestError(getErrorMessage(error));
     }
   }
+
   return (
     <>
       <Link to="/tasks" className="back-link">
@@ -167,7 +185,7 @@ export function TaskDetailsPage() {
           description={`«${task.title}» исчезнет из плана. Вернуть её можно будет только из заранее сохранённой копии.`}
           confirmLabel="Удалить задачу"
           onConfirm={() => {
-            void remove();
+            void handleDelete();
           }}
           onClose={() => setConfirm(false)}
           busy={busy}

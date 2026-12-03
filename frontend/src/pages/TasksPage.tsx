@@ -1,45 +1,29 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { selectFilteredTasks, selectSubjects, selectTasks, useAppSelector } from '../app/store';
-import {
-  PRIORITIES,
-  PRIORITY_LABELS,
-  STATUSES,
-  STATUS_LABELS,
-  type TaskFilters,
-} from '../domain/types';
-import { taskCount } from '../domain/tasks';
-import { Button, ButtonLink, EmptyState, PageHeader } from '../components/ui';
-import { TaskRow } from '../components/TaskRow';
-import { Icon } from '../components/Icon';
+
+import { useAppSelector } from '@/app/hooks';
+import { selectSubjects } from '@/features/subjects/subjectSelectors';
+import { TaskRow } from '@/features/tasks/components/TaskRow';
+import { PRIORITIES, PRIORITY_LABELS, STATUSES, STATUS_LABELS } from '@/features/tasks/constants';
+import { taskCount } from '@/features/tasks/taskFilters';
+import { parseTaskFilters, parseTaskPage } from '@/features/tasks/taskSearchParams';
+import { selectFilteredTasks, selectTasks } from '@/features/tasks/taskSelectors';
+import { Button } from '@/shared/ui/Button';
+import { ButtonLink } from '@/shared/ui/ButtonLink';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { Icon } from '@/shared/ui/Icon';
+import { PageHeader } from '@/shared/ui/PageHeader';
 
 const PAGE_SIZE = 8;
+
 export function TasksPage() {
   const [params, setParams] = useSearchParams();
   const subjects = useAppSelector(selectSubjects);
   const allTasks = useAppSelector(selectTasks);
-  const filters = useMemo<TaskFilters>(
-    () => ({
-      search: params.get('search') ?? '',
-      subjectId: params.get('subject') ?? '',
-      status: STATUSES.includes(params.get('status') as (typeof STATUSES)[number])
-        ? params.get('status')!
-        : '',
-      priority: PRIORITIES.includes(params.get('priority') as (typeof PRIORITIES)[number])
-        ? params.get('priority')!
-        : '',
-      period: ['today', 'week', 'overdue'].includes(params.get('period') ?? '')
-        ? (params.get('period') as TaskFilters['period'])
-        : 'all',
-      sort: ['newest', 'priority'].includes(params.get('sort') ?? '')
-        ? (params.get('sort') as TaskFilters['sort'])
-        : 'due',
-    }),
-    [params],
-  );
+  const filters = useMemo(() => parseTaskFilters(params), [params]);
   const tasks = useAppSelector((state) => selectFilteredTasks(state, filters));
   const maxPage = Math.max(1, Math.ceil(tasks.length / PAGE_SIZE));
-  const page = Math.min(maxPage, Math.max(1, Number(params.get('page')) || 1));
+  const page = parseTaskPage(params, maxPage);
   const visible = tasks.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const hasFilters = Boolean(
     filters.search ||
@@ -48,13 +32,20 @@ export function TasksPage() {
     filters.priority ||
     filters.period !== 'all',
   );
-  function change(key: string, value: string) {
+
+  function handleFilterChange(key: string, value: string) {
     const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    if (key !== 'page') next.delete('page');
+    if (value) {
+      next.set(key, value);
+    } else {
+      next.delete(key);
+    }
+    if (key !== 'page') {
+      next.delete('page');
+    }
     setParams(next, { replace: key === 'search' });
   }
+
   return (
     <>
       <PageHeader
@@ -80,12 +71,15 @@ export function TasksPage() {
               type="search"
               placeholder="Найти задачу…"
               value={filters.search}
-              onChange={(event) => change('search', event.target.value)}
+              onChange={(event) => handleFilterChange('search', event.target.value)}
             />
           </div>
           <label className="sort-label">
             <span className="sr-only">Сортировка задач</span>
-            <select value={filters.sort} onChange={(event) => change('sort', event.target.value)}>
+            <select
+              value={filters.sort}
+              onChange={(event) => handleFilterChange('sort', event.target.value)}
+            >
               <option value="due">Сначала ближайшие</option>
               <option value="newest">Сначала новые</option>
               <option value="priority">По приоритету</option>
@@ -106,7 +100,7 @@ export function TasksPage() {
                 key={value}
                 type="button"
                 aria-pressed={filters.period === value}
-                onClick={() => change('period', value === 'all' ? '' : value)}
+                onClick={() => handleFilterChange('period', value === 'all' ? '' : value)}
               >
                 {label}
               </button>
@@ -122,7 +116,7 @@ export function TasksPage() {
             <select
               aria-label="Предмет"
               value={filters.subjectId}
-              onChange={(event) => change('subject', event.target.value)}
+              onChange={(event) => handleFilterChange('subject', event.target.value)}
             >
               <option value="">Все предметы</option>
               {subjects.map((subject) => (
@@ -137,7 +131,7 @@ export function TasksPage() {
             <select
               aria-label="Статус"
               value={filters.status}
-              onChange={(event) => change('status', event.target.value)}
+              onChange={(event) => handleFilterChange('status', event.target.value)}
             >
               <option value="">Любой статус</option>
               {STATUSES.map((status) => (
@@ -152,7 +146,7 @@ export function TasksPage() {
             <select
               aria-label="Приоритет"
               value={filters.priority}
-              onChange={(event) => change('priority', event.target.value)}
+              onChange={(event) => handleFilterChange('priority', event.target.value)}
             >
               <option value="">Любой приоритет</option>
               {PRIORITIES.map((priority) => (
@@ -185,7 +179,7 @@ export function TasksPage() {
                 <Button
                   variant="ghost"
                   disabled={page <= 1}
-                  onClick={() => change('page', String(page - 1))}
+                  onClick={() => handleFilterChange('page', String(page - 1))}
                 >
                   <Icon name="back" />
                   Назад
@@ -196,7 +190,7 @@ export function TasksPage() {
                 <Button
                   variant="ghost"
                   disabled={page >= maxPage}
-                  onClick={() => change('page', String(page + 1))}
+                  onClick={() => handleFilterChange('page', String(page + 1))}
                 >
                   Дальше
                   <Icon name="arrow" />

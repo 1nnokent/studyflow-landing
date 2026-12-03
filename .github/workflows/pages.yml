@@ -4,11 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'dist/**'
+      - 'landing/**'
       - 'frontend/**'
       - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
+      - '.nvmrc'
+      - '.prettierrc.json'
+      - '.prettierignore'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -34,7 +37,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version-file: '.nvmrc'
           cache: npm
 
       - name: Install dependencies
@@ -42,6 +45,9 @@ jobs:
 
       - name: Run unit and component tests
         run: npm test
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Build website
         run: npm run build

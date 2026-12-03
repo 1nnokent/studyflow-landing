@@ -1,16 +1,23 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { selectSubjects, selectTasks, useAppSelector } from '../app/store';
-import { dateOnly, isOverdue, isThisWeek } from '../domain/dates';
-import { DEFAULT_FILTERS, filterTasks, getProgress, taskCount } from '../domain/tasks';
-import { Icon } from '../components/Icon';
-import { ButtonLink, EmptyState, PageHeader, Progress } from '../components/ui';
-import { TaskRow } from '../components/TaskRow';
+
+import { useAppSelector } from '@/app/hooks';
+import { selectSubjects } from '@/features/subjects/subjectSelectors';
+import { TaskRow } from '@/features/tasks/components/TaskRow';
+import { isOverdue, isThisWeek } from '@/features/tasks/taskDeadlines';
+import { DEFAULT_FILTERS, filterTasks, getProgress, taskCount } from '@/features/tasks/taskFilters';
+import { selectTasks } from '@/features/tasks/taskSelectors';
+import { dateOnly } from '@/shared/lib/dates';
+import { ButtonLink } from '@/shared/ui/ButtonLink';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { Icon } from '@/shared/ui/Icon';
+import { PageHeader } from '@/shared/ui/PageHeader';
+import { Progress } from '@/shared/ui/Progress';
 
 export function DashboardPage() {
   const tasks = useAppSelector(selectTasks);
   const subjects = useAppSelector(selectSubjects);
-  const mode = useAppSelector((state) => state.tasks.mode);
+  const mode = useAppSelector((state) => state.workspace.mode);
   const today = dateOnly();
   const progress = getProgress(tasks);
   const active = tasks.filter((task) => task.status !== 'done');
@@ -19,16 +26,18 @@ export function DashboardPage() {
   const upcoming = useMemo(
     () =>
       filterTasks(
-        tasks.filter((task) => isOverdue(task) || isThisWeek(task)),
+        tasks.filter((task) => isOverdue(task, today) || isThisWeek(task, today)),
         DEFAULT_FILTERS,
+        today,
       ).slice(0, 5),
-    [tasks],
+    [tasks, today],
   );
   const day = new Intl.DateTimeFormat('ru-RU', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
   }).format(new Date());
+
   return (
     <>
       <PageHeader

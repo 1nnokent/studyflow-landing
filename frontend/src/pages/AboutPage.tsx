@@ -1,12 +1,22 @@
 import { useState, type ChangeEvent } from 'react';
-import { selectSubjects, selectTasks, useAppDispatch, useAppSelector } from '../app/store';
-import { replaceWorkspace, errorMessage } from '../state/actions';
-import { notify } from '../state/uiSlice';
-import { emptyWorkspace, parseWorkspace } from '../domain/workspace';
-import { demoWorkspace } from '../data/demo';
-import type { Workspace } from '../domain/types';
-import { Button, ConfirmDialog, PageHeader } from '../components/ui';
-import { Icon } from '../components/Icon';
+
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { notify } from '@/features/notifications/notificationsSlice';
+import { selectSubjects } from '@/features/subjects/subjectSelectors';
+import { selectTasks } from '@/features/tasks/taskSelectors';
+import { demoWorkspace } from '@/features/workspace/data/demoWorkspace';
+import type { Workspace } from '@/features/workspace/types';
+import {
+  downloadWorkspaceBackup,
+  MAX_BACKUP_SIZE_BYTES,
+} from '@/features/workspace/workspaceBackup';
+import { emptyWorkspace, parseWorkspace } from '@/features/workspace/workspaceSchema';
+import { replaceWorkspace } from '@/features/workspace/workspaceSlice';
+import { getErrorMessage } from '@/shared/lib/getErrorMessage';
+import { Button } from '@/shared/ui/Button';
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
+import { Icon } from '@/shared/ui/Icon';
+import { PageHeader } from '@/shared/ui/PageHeader';
 
 interface Replacement {
   title: string;
@@ -14,44 +24,41 @@ interface Replacement {
   confirmLabel: string;
   document: Workspace;
 }
+
 export function AboutPage() {
   const dispatch = useAppDispatch();
   const tasks = useAppSelector(selectTasks);
   const subjects = useAppSelector(selectSubjects);
-  const mode = useAppSelector((state) => state.tasks.mode);
-  const busy = useAppSelector((state) => state.tasks.replacing);
+  const mode = useAppSelector((state) => state.workspace.mode);
+  const busy = useAppSelector((state) => state.workspace.replacing);
   const [replacement, setReplacement] = useState<Replacement | null>(null);
   const [error, setError] = useState('');
   const [importError, setImportError] = useState('');
-  function exportData() {
-    const document: Workspace = {
+
+  function handleExport() {
+    const backup: Workspace = {
       schemaVersion: 1,
       mode,
       updatedAt: new Date().toISOString(),
       tasks,
       subjects,
     };
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' }),
-    );
-    const link = window.document.createElement('a');
-    link.href = url;
-    link.download = `studyflow-${new Date().toISOString().slice(0, 10)}.json`;
-    window.document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadWorkspaceBackup(backup);
     dispatch(notify('Резервная копия подготовлена'));
   }
-  async function importData(event: ChangeEvent<HTMLInputElement>) {
+
+  async function handleImport(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = '';
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     setImportError('');
     setError('');
     try {
-      if (file.size > 2 * 1024 * 1024)
+      if (file.size > MAX_BACKUP_SIZE_BYTES) {
         throw new Error('Файл слишком большой. Выберите резервную копию размером до 2 МБ.');
+      }
       const document = parseWorkspace(await file.text());
       setReplacement({
         title: 'Восстановить план из файла?',
@@ -60,19 +67,23 @@ export function AboutPage() {
         document,
       });
     } catch (cause) {
-      setImportError(errorMessage(cause));
+      setImportError(getErrorMessage(cause));
     }
   }
-  async function replace() {
-    if (!replacement) return;
+
+  async function handleReplace() {
+    if (!replacement) {
+      return;
+    }
     try {
       await dispatch(replaceWorkspace(replacement.document)).unwrap();
       setReplacement(null);
       dispatch(notify('План обновлён'));
     } catch (cause) {
-      setError(errorMessage(cause));
+      setError(getErrorMessage(cause));
     }
   }
+
   return (
     <>
       <PageHeader
@@ -115,7 +126,7 @@ export function AboutPage() {
             <Icon name="download" />
             <h3>Сохранить копию</h3>
             <p>Скачай план в JSON-файле и сохрани его в надёжном месте.</p>
-            <Button variant="secondary" onClick={exportData}>
+            <Button variant="secondary" onClick={handleExport}>
               Скачать копию
             </Button>
           </article>
@@ -131,7 +142,7 @@ export function AboutPage() {
                 aria-label="Импортировать резервную копию"
                 disabled={busy}
                 onChange={(event) => {
-                  void importData(event);
+                  void handleImport(event);
                 }}
               />
             </label>
@@ -197,7 +208,7 @@ export function AboutPage() {
           description={replacement.description}
           confirmLabel={replacement.confirmLabel}
           onConfirm={() => {
-            void replace();
+            void handleReplace();
           }}
           onClose={() => setReplacement(null)}
           busy={busy}
