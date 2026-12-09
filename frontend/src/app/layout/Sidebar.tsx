@@ -51,8 +51,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         <div className="local-data-note">
           <Icon name="shield" />
           <div>
-            <strong>На этом устройстве</strong>
-            <span>Твой план сохраняется здесь</span>
+            <strong>Твой аккаунт</strong>
+            <span>План сохраняется на сервере</span>
           </div>
         </div>
         <a

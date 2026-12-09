@@ -3,3 +3,7 @@ build/
 test-results/
 playwright-report/
 package-lock.json
+.tools/
+backend/dist/
+backend/data/
+storybook-static/

@@ -1,0 +1,117 @@
+.auth-layout {
+  font-size: 16px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+  align-items: center;
+  gap: 80px;
+  max-width: 1150px;
+  margin: auto;
+  padding: 64px 32px;
+}
+.auth-intro .brand {
+  margin-bottom: 70px;
+}
+.auth-intro h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.15;
+  margin: 20px 0;
+  letter-spacing: -0.045em;
+}
+.auth-intro > p:not(.eyebrow) {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 420px;
+}
+.auth-intro ul {
+  padding-left: 20px;
+  margin-top: 32px;
+  color: var(--muted);
+  line-height: 2;
+}
+.auth-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px;
+}
+.auth-card h2,
+.auth-card h1 {
+  font-size: 26px;
+  letter-spacing: -0.035em;
+  margin: 10px 0;
+}
+.auth-card > p {
+  color: var(--muted);
+}
+.auth-card form {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 20px;
+}
+.auth-card input {
+  width: 100%;
+}
+.auth-card .button {
+  width: 100%;
+  justify-content: center;
+}
+.auth-switch {
+  text-align: center;
+}
+.auth-switch a {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.auth-note {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 24px;
+}
+.auth-loading {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+}
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.user-menu strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+.user-menu button {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  color: var(--muted);
+  font: inherit;
+}
+@media (max-width: 760px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 20px;
+    max-width: 500px;
+  }
+  .auth-intro .brand {
+    margin-bottom: 30px;
+  }
+  .auth-intro h1 {
+    font-size: 32px;
+  }
+  .auth-intro ul {
+    display: none;
+  }
+  .auth-card {
+    padding: 24px;
+  }
+  .user-menu strong {
+    max-width: 90px;
+  }
+}

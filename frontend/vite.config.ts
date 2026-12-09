@@ -5,10 +5,13 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: '/studyflow-landing/app/',
+  envDir: fileURLToPath(new URL('..', import.meta.url)),
+  server: { proxy: { '/api': process.env.VITE_API_PROXY ?? 'http://127.0.0.1:3001' } },
   plugins: [react()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@shared': fileURLToPath(new URL('../shared', import.meta.url)),
     },
   },
   build: {

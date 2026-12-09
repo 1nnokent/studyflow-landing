@@ -1,3 +1,5 @@
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { logout } from '@/features/auth/authSlice';
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 
@@ -9,6 +11,8 @@ import { Logo } from '@/shared/ui/Logo';
 import { Sidebar } from './Sidebar';
 
 export function AppShell() {
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth.user);
   const location = useLocation();
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -64,10 +68,12 @@ export function AppShell() {
       <div className="app-body">
         <div className="topbar">
           <span>МОЙ УЧЕБНЫЙ ПЛАН</span>
-          <span className="local-badge">
-            <span />
-            Сохранение в браузере
-          </span>
+          <div className="user-menu">
+            <strong>{user?.name ?? 'Аккаунт'}</strong>
+            <button type="button" onClick={() => void dispatch(logout())}>
+              Выйти
+            </button>
+          </div>
         </div>
         <main className="main-content" id="main-content">
           <WorkspaceContent>

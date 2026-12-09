@@ -1,23 +1,5 @@
-export type TaskStatus = 'todo' | 'in_progress' | 'done';
-
-export type Priority = 'low' | 'medium' | 'high';
-
-export interface Task {
-  id: string;
-  title: string;
-  description: string;
-  subjectId: string;
-  dueDate: string | null;
-  status: TaskStatus;
-  priority: Priority;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export type TaskInput = Pick<
-  Task,
-  'title' | 'description' | 'subjectId' | 'dueDate' | 'status' | 'priority'
->;
+import type { Priority, TaskStatus } from '@shared/contracts';
+export type { Priority, TaskStatus, Task, TaskInput } from '@shared/contracts';
 
 export interface TaskFilters {
   search: string;

@@ -6,3 +6,14 @@ playwright-report/
 *.log
 .DS_Store
 Thumbs.db
+.tools/
+.env
+.env.*
+!.env.example
+!.env.production
+backend/data/
+backend/dist/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+storybook-static/

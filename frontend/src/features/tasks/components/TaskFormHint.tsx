@@ -20,7 +20,7 @@ export function TaskFormHint() {
       </div>
       <p className="local-form-note">
         <Icon name="shield" />
-        Изменения сохраняются в этом браузере.
+        Изменения сохраняются в твоём аккаунте.
       </p>
     </aside>
   );

@@ -6,12 +6,16 @@ on:
     paths:
       - 'landing/**'
       - 'frontend/**'
+      - 'backend/**'
+      - 'shared/**'
+      - 'docs/**'
       - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
       - '.nvmrc'
       - '.prettierrc.json'
       - '.prettierignore'
+      - '.env.production'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -45,6 +49,17 @@ jobs:
 
       - name: Run unit and component tests
         run: npm test
+
+      - name: Run API integration tests
+        run: npm run test:api
+
+      - name: Install browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run full-stack end-to-end tests
+        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
 
       - name: Check formatting
         run: npm run format:check

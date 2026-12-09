@@ -112,14 +112,14 @@ export function AboutPage() {
       <section className="data-section" id="data" aria-labelledby="data-heading">
         <div className="section-title">
           <div>
-            <p className="eyebrow">Только на этом устройстве</p>
+            <p className="eyebrow">Твой личный план</p>
             <h2 id="data-heading">Твои данные</h2>
           </div>
           <Icon name="shield" />
         </div>
         <p className="data-explanation">
-          План хранится в этом браузере. На другом устройстве он автоматически не появится. Перед
-          очисткой браузера сохрани резервную копию, чтобы не потерять задания.
+          План сохраняется на сервере и доступен после входа с другого устройства. Резервная копия
+          поможет перенести данные или сохранить отдельную версию плана.
         </p>
         <div className="data-actions-grid">
           <article className="panel data-card">
@@ -166,7 +166,7 @@ export function AboutPage() {
               setReplacement({
                 title: 'Начать с чистого плана?',
                 description:
-                  'Все задачи и предметы в этом браузере будут удалены. Сначала скачай копию, если хочешь сохранить текущие данные.',
+                  'Все задачи и предметы в твоём аккаунте будут удалены. Сначала скачай копию, если хочешь сохранить текущие данные.',
                 confirmLabel: 'Очистить план',
                 document: emptyWorkspace(),
               });
@@ -195,8 +195,8 @@ export function AboutPage() {
         </button>
       </section>
       <section className="about-version">
-        <span>StudyFlow 0.3</span>
-        <p>Frontend MVP. React, TypeScript, Redux Toolkit и React Router.</p>
+        <span>StudyFlow 0.4</span>
+        <p>Личный учебный план. Сохранение на сервере и доступ из твоего аккаунта.</p>
         <a href="https://github.com/1nnokent/studyflow-landing" target="_blank" rel="noreferrer">
           Исходный код
           <Icon name="external" />

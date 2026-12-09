@@ -17,7 +17,7 @@ export class AppErrorBoundary extends Component<
       return (
         <main className="fatal-error">
           <h1>Что-то пошло не так</h1>
-          <p>Попробуй обновить страницу. Сохранённый план останется в браузере.</p>
+          <p>Попробуй обновить страницу. Сохранённый план останется на сервере.</p>
           <button className="button button-primary" onClick={() => window.location.reload()}>
             Обновить страницу
           </button>
