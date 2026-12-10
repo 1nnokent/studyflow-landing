@@ -17,7 +17,7 @@
 }
 .page-description {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-sm);
   margin-top: 10px;
   max-width: 620px;
 }
@@ -37,12 +37,12 @@
   padding: 24px 25px 16px;
 }
 .panel-heading h2 {
-  font-size: 17px;
+  font-size: var(--text-lg);
   line-height: 1.4;
   letter-spacing: -0.45px;
 }
 .panel-heading .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-xs);
   margin-bottom: 7px;
 }
 .demo-banner {
@@ -62,7 +62,7 @@
   color: #8b9e6a;
 }
 .demo-banner p {
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 .demo-banner p strong {
   color: #3d5937;
@@ -74,7 +74,7 @@
   gap: 7px;
   white-space: nowrap;
   margin-left: auto;
-  font-size: 10px;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 .demo-banner a .icon {

@@ -14,15 +14,15 @@
   margin-bottom: 32px;
 }
 .detail-top .status-badge {
-  font-size: 10px;
+  font-size: var(--text-xs);
   padding: 6px 10px;
 }
 .detail-main > h2 {
-  font-size: 17px;
+  font-size: var(--text-lg);
   margin-bottom: 17px;
 }
 .task-description {
-  font-size: 13px;
+  font-size: var(--text-md);
   line-height: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -42,7 +42,7 @@
   align-items: center;
   gap: 9px;
   color: #7c8c69;
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 .detail-complete > span .icon {
   width: 18px;
@@ -53,7 +53,7 @@
   padding: 25px;
 }
 .detail-info > h2 {
-  font-size: 15px;
+  font-size: var(--text-base);
   margin-bottom: 23px;
 }
 .detail-info dl {
@@ -67,7 +67,7 @@
   padding-top: 0;
 }
 .detail-info dt {
-  font-size: 9px;
+  font-size: var(--text-xs);
   color: #819072;
   margin-bottom: 8px;
 }
@@ -77,7 +77,7 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: #566b45;
 }
 .detail-info dd > .icon {
@@ -86,12 +86,12 @@
 }
 .detail-info dd > small {
   display: block;
-  font-size: 9px;
+  font-size: var(--text-xs);
   width: 100%;
   margin-top: 3px;
 }
 .detail-info .subject-label {
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .detail-info select {
   width: 100%;
@@ -101,7 +101,7 @@
   border-radius: 6px;
   color: #536947;
   background: #fcfdf9;
-  font-size: 11px;
+  font-size: var(--text-sm);
 }
 .delete-task-button {
   display: flex;
@@ -110,7 +110,7 @@
   color: #a2604e;
   background: none;
   border: 0;
-  font-size: 10px;
+  font-size: var(--text-xs);
   margin-top: 22px;
   padding: 5px 0;
 }
@@ -124,7 +124,7 @@
   border: 1px solid #ecd1c5;
   padding: 11px 14px;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: var(--text-sm);
   line-height: 1.8;
   margin-top: 15px;
 }

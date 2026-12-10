@@ -12,6 +12,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const { submitting, error } = useAppSelector((state) => state.auth);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
   const [password, setPassword] = useState('');
   useEffect(() => {
     dispatch(clearAuthError());
@@ -67,7 +68,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               />
             </Field>
           )}
-          <Field id="auth-email" label="Email" required>
+          <Field id="auth-email" label="Email" required error={emailError}>
             <input
               id="auth-email"
               type="email"
@@ -75,7 +76,21 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               required
               maxLength={254}
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                setEmailError('');
+              }}
+              onInvalid={(event) => {
+                event.preventDefault();
+                setEmailError(
+                  event.currentTarget.validity.valueMissing
+                    ? 'Введите email.'
+                    : 'Введите email в формате name@example.com.',
+                );
+                event.currentTarget.focus();
+              }}
+              aria-invalid={Boolean(emailError)}
+              aria-describedby={emailError ? 'auth-email-error' : undefined}
               disabled={submitting}
             />
           </Field>

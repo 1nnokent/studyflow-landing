@@ -30,7 +30,7 @@
   color: #819750;
 }
 .sidebar-caption {
-  font-size: 9px;
+  font-size: var(--text-xs);
   letter-spacing: 1.3px;
   color: var(--muted);
   margin: 58px 13px 15px;
@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 13px;
+  font-size: var(--text-md);
   padding: 13px 14px;
   border-radius: 8px;
   color: #5e6c57;
@@ -70,7 +70,7 @@
   height: 21px;
   margin-left: auto;
   padding-inline: 5px;
-  font-size: 10px;
+  font-size: var(--text-xs);
   background: #d3dec2;
   border-radius: 5px;
 }
@@ -89,13 +89,13 @@
   color: #778c66;
 }
 .local-data-note strong {
-  font-size: 10px;
+  font-size: var(--text-xs);
   display: block;
-  font-weight: 650;
+  font-weight: 700;
 }
 .local-data-note span {
   display: block;
-  font-size: 9px;
+  font-size: var(--text-xs);
   color: var(--muted);
   margin-top: 2px;
 }
@@ -105,7 +105,7 @@
   justify-content: space-between;
   color: #69775d;
   padding: 12px 8px;
-  font-size: 10px;
+  font-size: var(--text-xs);
 }
 .landing-link .icon {
   width: 14px;
@@ -128,7 +128,7 @@
   min-height: 82px;
   padding-inline: 44px;
   border-bottom: 1px solid var(--line);
-  font-size: 9px;
+  font-size: var(--text-xs);
   color: #73816a;
   letter-spacing: 1.3px;
 }
@@ -136,7 +136,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: var(--text-xs);
   letter-spacing: 0;
 }
 .local-badge > span {
@@ -160,7 +160,7 @@
   padding: 21px 0 27px;
   border-top: 1px solid var(--line);
   color: #7a8670;
-  font-size: 9px;
+  font-size: var(--text-xs);
 }
 .mobile-header,
 .mobile-navigation {
@@ -176,9 +176,9 @@
   min-height: 43px;
   border: 1px solid transparent;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.4;
-  font-weight: 650;
+  font-weight: 700;
   text-align: center;
   transition:
     background 0.15s,
@@ -255,9 +255,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #4d6940;
-  font-weight: 650;
+  font-weight: 700;
 }
 .text-link .icon,
 .text-button .icon {

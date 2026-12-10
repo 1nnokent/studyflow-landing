@@ -31,13 +31,13 @@
   gap: 2px;
 }
 .subject-card h2 {
-  font-size: 20px;
+  font-size: var(--text-xl);
   letter-spacing: -0.6px;
   margin-top: 21px;
   overflow-wrap: anywhere;
 }
 .subject-card > p {
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #7d8a6e;
   margin-top: 6px;
 }
@@ -51,7 +51,7 @@
   margin-top: 24px;
   border-top: 1px solid var(--line);
   padding-top: 17px;
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: #667e50;
 }
 .subject-card-link .icon {
@@ -69,7 +69,7 @@
   background: transparent;
   color: #859873;
   min-height: 260px;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 .new-subject-card:hover {
   background: #f0f4e7;

@@ -7,10 +7,10 @@
     min-height: 103px;
   }
   .task-title {
-    font-size: 14px;
+    font-size: var(--text-md);
   }
   .compact-list .task-title {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .stat-card {
     padding: 28px;
@@ -49,7 +49,7 @@
     height: 28px;
   }
   .stat-label {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .task-row {
     grid-template-columns: 22px minmax(0, 1fr) 130px 28px;
@@ -59,7 +59,7 @@
     display: none;
   }
   .task-row .priority-label {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .task-meta {
     gap: 9px;
@@ -99,7 +99,7 @@
     padding: 24px 21px;
   }
   .form-tip h2 {
-    font-size: 20px;
+    font-size: var(--text-xl);
   }
 }
 @media (max-width: 1000px) {
@@ -181,11 +181,11 @@
     font-size: 33px;
   }
   .stat-card > strong > span {
-    font-size: 9px;
+    font-size: var(--text-xs);
     margin-left: 6px;
   }
   .stat-hint {
-    font-size: 8px;
+    font-size: var(--text-xs);
     line-height: 1.7;
   }
   .select-filters {
@@ -197,7 +197,7 @@
   }
   .sort-label select {
     max-width: 152px;
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .about-intro {
     padding: 25px;
@@ -288,7 +288,7 @@
     gap: 6px;
   }
   .mobile-sidebar .sidebar-link {
-    font-size: 13px;
+    font-size: var(--text-md);
     min-height: 49px;
   }
   .mobile-sidebar .sidebar-bottom {
@@ -302,10 +302,10 @@
   .topbar {
     min-height: 51px;
     padding-inline: 22px;
-    font-size: 8px;
+    font-size: var(--text-xs);
   }
   .local-badge {
-    font-size: 8px;
+    font-size: var(--text-xs);
     gap: 5px;
   }
   .main-content {
@@ -325,7 +325,7 @@
     margin-top: 9px;
   }
   .page-description {
-    font-size: 12px;
+    font-size: var(--text-sm);
     line-height: 1.9;
   }
   .page-actions {
@@ -333,7 +333,7 @@
   }
   .page-actions .button {
     padding-inline: 13px;
-    font-size: 11px;
+    font-size: var(--text-sm);
     min-height: 42px;
   }
   .page-actions .button .icon {
@@ -341,7 +341,7 @@
     height: 15px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: var(--text-xs);
     letter-spacing: 1px;
   }
   .demo-banner {
@@ -350,11 +350,11 @@
     gap: 8px 10px;
   }
   .demo-banner p {
-    font-size: 10px;
+    font-size: var(--text-xs);
     line-height: 1.8;
   }
   .demo-banner a {
-    font-size: 10px;
+    font-size: var(--text-xs);
     margin-left: 27px;
   }
   .stats-grid {
@@ -372,13 +372,13 @@
     display: block;
     margin-left: 0;
     margin-top: 2px;
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .stat-hint {
     display: none;
   }
   .stat-label {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .dashboard-aside {
     gap: 17px;
@@ -387,13 +387,13 @@
     padding: 22px 20px 17px;
   }
   .panel-heading h2 {
-    font-size: 18px;
+    font-size: var(--text-lg);
   }
   .panel-heading > .text-link {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .compact-list .task-title {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .task-list {
     padding-inline: 18px;
@@ -402,13 +402,13 @@
     min-height: 91px;
   }
   .subject-label {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .progress-panel {
     padding: 24px 21px;
   }
   .progress-panel h2 {
-    font-size: 19px;
+    font-size: var(--text-xl);
   }
   .progress-decoration {
     width: 25px;
@@ -427,14 +427,14 @@
     gap: 10px;
   }
   .subject-summary-row strong {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .task-toolbar {
     padding: 19px 18px;
     gap: 12px;
   }
   .sort-label select {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .task-filter-row {
     padding-inline: 18px;
@@ -443,22 +443,22 @@
     gap: 22px;
   }
   .filter-tabs button {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .select-filters {
     padding: 17px 18px 21px;
   }
   .select-filters > label {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .task-row {
     min-height: 96px;
   }
   .task-title {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .task-deadline {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .form-layout {
     gap: 0;
@@ -469,15 +469,15 @@
   .field input,
   .field select,
   .field textarea {
-    font-size: 14px;
+    font-size: var(--text-md);
   }
   .field > label,
   .subject-field-heading > span {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .field-hint,
   .field-error {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .form-row {
     gap: 15px;
@@ -486,7 +486,7 @@
     padding: 24px;
   }
   .task-description {
-    font-size: 14px;
+    font-size: var(--text-md);
   }
   .detail-info {
     padding: 24px;
@@ -508,22 +508,22 @@
     min-height: 250px;
   }
   .about-intro p {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .about-chips > span {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .data-explanation {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .data-card p {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .reset-data p {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .about-version {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .about-version > p {
     width: 100%;
@@ -533,12 +533,12 @@
     font-size: 23px;
   }
   .dialog-description {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .toast {
     bottom: 18px;
     right: 16px;
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 }
 @media (max-width: 500px) {
@@ -551,7 +551,7 @@
     width: 100%;
   }
   .page-actions > .button {
-    font-size: 12px;
+    font-size: var(--text-sm);
     padding-inline: 16px;
   }
   .page-header h1 {
@@ -567,7 +567,7 @@
     padding: 16px 11px;
   }
   .stat-label {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .stat-card > strong {
     font-size: 33px;
@@ -589,16 +589,16 @@
     padding-top: 0;
   }
   .progress-panel .small {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .subject-summary-row strong {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .subject-summary-row > span > span {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .subject-summary .panel-heading h2 {
-    font-size: 16px;
+    font-size: var(--text-base);
   }
   .subject-summary-row {
     margin-inline: 20px;
@@ -624,7 +624,7 @@
     grid-column: 2;
     grid-row: 2;
     justify-self: start;
-    font-size: 10px;
+    font-size: var(--text-xs);
     margin-top: 2px;
   }
   .task-edit {
@@ -636,7 +636,7 @@
     margin-top: 7px;
   }
   .task-row .priority-label {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .compact-list .task-row {
     grid-template-columns: 22px minmax(0, 1fr);
@@ -650,10 +650,10 @@
     grid-column: 2;
     grid-row: 2;
     justify-self: start;
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .compact-list .task-title {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .compact-list .task-row .task-meta {
     margin-top: 5px;
@@ -668,7 +668,7 @@
     max-width: none;
   }
   .search-field input {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .sort-label {
     align-self: flex-end;
@@ -677,13 +677,20 @@
     max-width: none;
   }
   .filter-tabs {
-    gap: 17px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0 12px;
   }
   .filter-tabs button {
-    font-size: 10px;
+    font-size: var(--text-sm);
+    min-height: 44px;
+    padding-block: 10px;
+    text-align: left;
   }
   .result-count {
-    font-size: 9px;
+    font-size: var(--text-xs);
+    padding-bottom: 12px;
   }
   .select-filters {
     gap: 12px;
@@ -692,10 +699,10 @@
     max-width: none;
     flex-basis: 40%;
     min-width: 0;
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .select-filters select {
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .reset-filters {
     margin-left: auto;
@@ -713,14 +720,14 @@
     justify-content: space-between;
   }
   .form-actions > .button {
-    font-size: 11px;
+    font-size: var(--text-sm);
     padding-inline: 12px;
   }
   .subject-field-heading {
     gap: 10px;
   }
   .subject-field-heading .text-button {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .subjects-grid {
     grid-template-columns: 1fr;
@@ -732,14 +739,14 @@
     font-size: 24px;
   }
   .subject-card > p {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .subject-card .progress-block > div,
   .subject-card .progress-block strong {
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .subject-card-link {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .new-subject-card {
     min-height: 130px;
@@ -752,10 +759,10 @@
     padding-top: 0;
   }
   .detail-info dd {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .detail-info dt {
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
   .detail-top {
     gap: 12px;
@@ -765,7 +772,7 @@
     width: 100%;
   }
   .detail-complete > span {
-    font-size: 11px;
+    font-size: var(--text-sm);
     align-items: flex-start;
   }
   .detail-complete > span .icon {
@@ -773,7 +780,7 @@
   }
   .delete-task-button {
     min-height: 36px;
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .about-intro {
     flex-direction: column;
@@ -798,7 +805,7 @@
     width: 100%;
   }
   .restore-demo {
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .dialog-content {
     padding: 23px;
@@ -808,7 +815,7 @@
   }
   .dialog-actions > .button {
     padding-inline: 12px;
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .color-options {
     gap: 11px;
@@ -819,14 +826,14 @@
     height: 32px;
   }
   .color-field legend {
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   .pagination {
     padding-inline: 13px;
   }
   .pagination .button {
     padding-inline: 8px;
-    font-size: 11px;
+    font-size: var(--text-sm);
   }
   .empty-state {
     padding-inline: 22px;
@@ -835,7 +842,7 @@
     font-size: 22px;
   }
   .empty-state p {
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .skeleton-stats {
     gap: 10px;
@@ -850,31 +857,31 @@
   }
   .topbar {
     padding-inline: 16px;
-    font-size: 7px;
+    font-size: var(--text-xs);
   }
   .local-badge {
-    font-size: 7px;
+    font-size: var(--text-xs);
   }
   .page-header h1 {
     font-size: 30px;
   }
   .stat-label {
-    font-size: 8px;
+    font-size: var(--text-xs);
   }
   .filter-tabs {
     gap: 13px;
   }
   .result-count {
-    font-size: 8px;
+    font-size: var(--text-xs);
   }
   .panel-heading {
     padding-inline: 18px;
   }
   .panel-heading h2 {
-    font-size: 16px;
+    font-size: var(--text-base);
   }
   .panel-heading > .text-link {
-    font-size: 9px;
+    font-size: var(--text-xs);
   }
   .dialog-actions {
     gap: 8px;
